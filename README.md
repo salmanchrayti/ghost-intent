@@ -290,3 +290,15 @@ GitHub: **[@salmanchrayti](https://github.com/salmanchrayti)**
 
 
 
+
+---
+
+## Architecture Overview
+
+The diagram below illustrates the architecture of Ghost Intent, including its core engine, execution pipeline, adapters, and standalone runtime.
+
+<div align="center">
+
+<img src="assets/ghost-intent-architecture.png" alt="Ghost Intent Architecture Diagram" width="100%" />
+
+</div>
