@@ -1,0 +1,15 @@
+node_modules/
+coverage/
+dist/
+*.sqlite
+*.sqlite-*
+*.sqlite.*
+*.tgz
+.ghost-intent/
+.env
+.env.*
+!.env.example
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

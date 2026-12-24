@@ -1,0 +1,42 @@
+{
+  "name": "ghost-intent-v",
+  "version": "1.1.1",
+  "private": false,
+  "description": "Standalone local-first intent compilation and computer execution engine",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test",
+    "bench": "node bench/benchmark.js",
+    "start": "node bin/ghost-intent.js",
+    "doctor": "node bin/ghost-intent.js doctor"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "license": "MIT",
+  "bin": {
+    "ghost-intent": "bin/ghost-intent.js"
+  },
+  "files": [
+    "index.js",
+    "core/",
+    "graph/",
+    "skills/",
+    "vm/",
+    "verification/",
+    "recovery/",
+    "security/",
+    "journal/",
+    "metrics/",
+    "recorder/",
+    "planner/",
+    "adapters/",
+    "runtime/",
+    "bin/",
+    "examples/",
+    "docs/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ]
+}

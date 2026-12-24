@@ -1,0 +1,61 @@
+{
+  "skillId": "skill_notepad_type_text_json",
+  "name": "Notepad — Type Text (JSON Example)",
+  "description": "Example skill definition that can be validated and registered with the standalone CLI.",
+  "appId": "notepad",
+  "intentPattern": "type_text",
+  "riskLevel": "medium",
+  "version": "1.0.0",
+  "compatibilityMetadata": {
+    "platform": "win32",
+    "requiredParams": ["text"]
+  },
+  "dagDefinition": {
+    "id": "dag_notepad_type_text_json",
+    "version": "1.0.0",
+    "application": "notepad",
+    "steps": [
+      {
+        "id": "resolve_notepad",
+        "type": "app_resolve",
+        "target": { "application": "notepad" },
+        "action": { "name": "resolve" },
+        "riskLevel": "low",
+        "idempotent": true
+      },
+      {
+        "id": "launch_notepad",
+        "type": "app_ensure_running",
+        "target": { "application": "notepad" },
+        "action": { "name": "launch" },
+        "dependsOn": ["resolve_notepad"],
+        "postconditions": [
+          { "type": "process_running", "method": "process", "target": "notepad", "operator": "equals", "value": true }
+        ],
+        "riskLevel": "low",
+        "idempotent": true
+      },
+      {
+        "id": "focus_notepad",
+        "type": "window_resolve",
+        "target": { "application": "notepad" },
+        "action": { "name": "focus" },
+        "dependsOn": ["launch_notepad"],
+        "postconditions": [
+          { "type": "window_active", "method": "win32", "target": "notepad", "operator": "equals", "value": true }
+        ],
+        "riskLevel": "low",
+        "idempotent": true
+      },
+      {
+        "id": "type_text",
+        "type": "input_action",
+        "target": { "application": "notepad" },
+        "action": { "name": "type", "text": "{{text}}" },
+        "dependsOn": ["focus_notepad"],
+        "riskLevel": "medium",
+        "idempotent": false
+      }
+    ]
+  }
+}
